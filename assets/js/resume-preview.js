@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     let data = JSON.parse(localStorage.getItem("resumeData") || "null");
     try {
-        const response = await fetch(`http://localhost:5050/api/resume/${encodeURIComponent(currentUser.id)}`);
+        const response = await fetch(`${window.API_BASE_URL}/api/resume/${encodeURIComponent(currentUser.id)}`);
         const result = await response.json();
         if (response.ok && result.success && result.resume) {
             data = result.resume;

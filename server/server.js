@@ -7,7 +7,6 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const bcrypt = require("bcryptjs");
-const { ObjectId } = require("mongodb");
 
 const { connectDB, getDB } = require("./db");
 
@@ -23,7 +22,7 @@ const {
 
 const app = express();
 
-const PORT = 5050;
+const PORT = Number(process.env.PORT) || 5050;
 
 
 // =====================================================
@@ -390,7 +389,7 @@ app.get("/api/profile/:id", async (req, res) => {
         const db = getDB();
 
         const userId =
-            new ObjectId(req.params.id);
+            req.params.id;
 
         const user =
             await db.collection("users").findOne(
@@ -474,7 +473,7 @@ app.put("/api/profile/:id", async (req, res) => {
         const db = getDB();
 
         const userId =
-            new ObjectId(req.params.id);
+            req.params.id;
 
         const {
             name,
@@ -775,7 +774,7 @@ app.put("/api/interviews/:id", async (req, res) => {
         const db = getDB();
 
         const interviewId =
-            new ObjectId(req.params.id);
+            req.params.id;
 
         const {
             questions,
@@ -2160,7 +2159,7 @@ app.post(
 
 
             // =================================================
-            // SAVE TO MONGODB
+            // SAVE TO POSTGRESQL
             // =================================================
 
             const result =
@@ -2172,7 +2171,7 @@ app.post(
 
 
             console.log(
-                "✅ COMPLETE EVALUATION SAVED TO MONGODB:",
+                "✅ COMPLETE EVALUATION SAVED TO POSTGRESQL:",
                 result.insertedId
             );
 

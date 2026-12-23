@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
         try {
 
             // Send data to Node.js + Express backend
-            const response = await fetch("http://localhost:5050/api/signup", {
+            const response = await fetch(window.API_BASE_URL + "/api/signup", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

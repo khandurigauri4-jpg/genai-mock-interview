@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
         try {
 
             const response = await fetch(
-                `http://localhost:5050/api/profile/${userId}`
+                `${window.API_BASE_URL}/api/profile/${userId}`
             );
 
             console.log("Profile response status:", response.status);
@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 try {
 
                     const response = await fetch(
-                        `http://localhost:5050/api/profile/${userId}`,
+                        `${window.API_BASE_URL}/api/profile/${userId}`,
                         {
                             method: "PUT",
 

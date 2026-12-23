@@ -2752,7 +2752,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const response =
                 await fetch(
-                    "http://localhost:5050/api/generate-question",
+                    window.API_BASE_URL + "/api/generate-question",
                     {
 
                         method:
@@ -3105,7 +3105,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                             const saveResponse =
                                 await fetch(
-                                    `http://localhost:5050/api/interviews/${interviewId}`,
+                                    `${window.API_BASE_URL}/api/interviews/${interviewId}`,
                                     {
 
                                         method:
@@ -3181,7 +3181,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                             const evaluationResponse =
                                 await fetch(
-                                    "http://localhost:5050/api/evaluate-interview",
+                                    window.API_BASE_URL + "/api/evaluate-interview",
                                     {
 
                                         method:
@@ -3251,7 +3251,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                             const saveEvaluationResponse =
                                 await fetch(
-                                    "http://localhost:5050/api/save-evaluation",
+                                    window.API_BASE_URL + "/api/save-evaluation",
                                     {
 
                                         method:

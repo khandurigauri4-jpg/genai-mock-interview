@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
             // Create interview in MongoDB
 
             const response = await fetch(
-                "http://localhost:5050/api/interviews",
+                window.API_BASE_URL + "/api/interviews",
                 {
                     method: "POST",
 

@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", async function () {
-    const API_BASE = "http://localhost:5050";
+    const API_BASE = window.API_BASE_URL;
 
     const currentUser =
         JSON.parse(localStorage.getItem("currentUser"));

@@ -26,7 +26,7 @@ loginForm.addEventListener(
 
             const response =
                 await fetch(
-                    "http://localhost:5050/api/login",
+                    window.API_BASE_URL + "/api/login",
                     {
 
                         method: "POST",

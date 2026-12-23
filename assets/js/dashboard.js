@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
 
         const interviewResponse = await fetch(
-            `http://localhost:5050/api/interviews/user/${currentUser.id}`
+            `${window.API_BASE_URL}/api/interviews/user/${currentUser.id}`
         );
 
 
@@ -131,7 +131,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
 
         const feedbackResponse = await fetch(
-            `http://localhost:5050/api/feedback/user/${currentUser.id}`
+            `${window.API_BASE_URL}/api/feedback/user/${currentUser.id}`
         );
 
 
@@ -165,7 +165,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 // =====================================================
 
 const atsResponse = await fetch(
-    `http://localhost:5050/api/ats-score/user/${currentUser.id}`
+    `${window.API_BASE_URL}/api/ats-score/user/${currentUser.id}`
 );
 
 const atsData = await atsResponse.json();

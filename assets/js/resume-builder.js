@@ -168,7 +168,7 @@ resumeForm.addEventListener(
 
             const response =
                 await fetch(
-                    `http://localhost:5050/api/resume/${currentUser.id}`,
+                    `${window.API_BASE_URL}/api/resume/${currentUser.id}`,
                     {
 
                         method: "PUT",
